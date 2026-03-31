@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poster 03: 3D Projections</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        body { background-color: #e2e8f0; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 2rem; font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .poster-container {
+            container-type: inline-size; width: 100%; max-width: 1400px; aspect-ratio: 57 / 40;
+            background-color: #fafafa; position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden; color: #0f172a; display: flex; flex-direction: column;
+        }
+        .poster-bg {
+            position: absolute; inset: 0; z-index: 0; pointer-events: none;
+            background-image: linear-gradient(to right, rgba(148, 163, 184, 0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 163, 184, 0.15) 1px, transparent 1px);
+            background-size: 2.85cqw 2.85cqw;
+        }
+        .hero-number { font-size: 25cqw; line-height: 0.75; font-weight: 700; color: rgba(15, 23, 42, 0.05); position: absolute; top: -2cqw; right: -2cqw; pointer-events: none; font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.05em; }
+        .content-wrapper { position: relative; z-index: 10; height: 100%; display: flex; flex-direction: column; padding: 4cqw; }
+        .math-block { background: rgba(255,255,255,0.9); border: 0.1cqw solid #e2e8f0; padding: 1.5cqw 2cqw; font-size: 1.3cqw; border-radius: 0.5cqw; }
+    </style>
+</head>
+<body>
+    <div class="poster-container">
+        <div class="poster-bg"></div>
+        <div class="hero-number">03</div>
+        
+        <div class="content-wrapper">
+            <header class="mb-[4cqw] border-b-[0.2cqw] border-slate-900 pb-[1cqw] flex justify-between items-end">
+                <span class="font-display font-bold text-[1.5cqw] tracking-widest uppercase text-slate-800">Linear Algebra Series</span>
+                <span class="font-display font-bold text-[1.5cqw] text-slate-400">Poster 3 of 3</span>
+            </header>
+
+            <main class="grid grid-cols-12 gap-[5cqw] flex-grow">
+                <!-- Left Column: Typography & Theory -->
+                <div class="col-span-6 flex flex-col justify-center">
+                    <h1 class="font-display font-bold text-[6cqw] leading-[0.9] tracking-tighter mb-[2cqw] uppercase">3D Pro<br>jections<span class="text-[#0ea5e9]">.</span></h1>
+                    
+                    <p class="text-[1.4cqw] leading-[1.6] text-slate-700 mb-[2cqw]">
+                        The mathematical process of mapping points from three-dimensional space ($\mathbb{R}^3$) onto a lower-dimensional subspace, such as a 2D plane ($\mathbb{R}^2$), using matrix transformations.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-[2cqw] mb-[2cqw]">
+                        <div class="border-t-[0.2cqw] border-slate-800 pt-[1cqw]">
+                            <h3 class="font-display font-bold text-[1.5cqw] mb-[0.5cqw]">Orthographic</h3>
+                            <p class="text-[1.1cqw] text-slate-600">Projects 3D points directly onto a plane by discarding one dimension. Rays are parallel. Preserves scale, removes depth.</p>
+                        </div>
+                        <div class="border-t-[0.2cqw] border-[#0ea5e9] pt-[1cqw]">
+                            <h3 class="font-display font-bold text-[1.5cqw] mb-[0.5cqw] text-[#0ea5e9]">Perspective</h3>
+                            <p class="text-[1.1cqw] text-slate-600">Simulates human vision. Objects further away appear smaller. Uses $4 \times 4$ homogeneous coordinate matrices.</p>
+                        </div>
+                    </div>
+
+                    <div class="math-block shadow-md">
+                        <strong class="font-display text-[1.2cqw] uppercase tracking-wider text-slate-400 block mb-[1cqw]">Key Properties & Formulas</strong>
+                        <p class="mb-[1cqw]"><strong>Idempotent Matrix:</strong> $P^2 = P$ <br><span class="text-[1cqw] text-slate-500">Projecting an already projected point changes nothing.</span></p>
+                        <p class="mb-[1cqw]"><strong>Vector Projection ($u$ onto $v$):</strong> $$\text{Proj}_{v}u = \left(\frac{u \cdot v}{\|v\|^2}\right) v$$</p>
+                        <p><strong>Subspace Projection Matrix ($A$):</strong> $$P = A(A^T A)^{-1}A^T$$</p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Visuals -->
+                <div class="col-span-6 flex flex-col items-center justify-center relative">
+                    
+                    <!-- Isometric Projection Illustration -->
+                    <svg viewBox="0 0 400 400" class="w-full h-auto max-h-[35cqw] drop-shadow-xl">
+                        
+                        <!-- The 2D Subspace (Plane) -->
+                        <polygon points="50,300 350,300 300,380 0,380" fill="rgba(14, 165, 233, 0.1)" stroke="#0ea5e9" stroke-width="2" />
+                        <text x="20" y="365" fill="#0ea5e9" font-size="16" font-family="Space Grotesk" font-weight="bold">2D Subspace ($\mathbb{R}^2$)</text>
+
+                        <!-- The 3D Object (Cube) -->
+                        <g stroke="#0f172a" stroke-width="3" fill="none" stroke-linejoin="round">
+                            <polygon points="150,80 230,80 280,130 200,130" fill="rgba(255,255,255,0.9)" /> <!-- Top -->
+                            <polygon points="150,80 150,160 200,210 200,130" fill="rgba(240,240,240,0.9)" /> <!-- Left -->
+                            <polygon points="200,130 200,210 280,210 280,130" fill="rgba(220,220,220,0.9)" /> <!-- Right -->
+                        </g>
+                        <text x="230" y="70" fill="#0f172a" font-size="16" font-family="Space Grotesk" font-weight="bold">3D Point Space ($\mathbb{R}^3$)</text>
+
+                        <!-- Projection Rays (Orthographic/Parallel) -->
+                        <g stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4" fill="none">
+                            <line x1="150" y1="160" x2="150" y2="280" />
+                            <line x1="200" y1="210" x2="200" y2="330" />
+                            <line x1="280" y1="210" x2="280" y2="330" />
+                            <line x1="230" y1="80" x2="230" y2="200" opacity="0.4" />
+                        </g>
+
+                        <!-- Projected Shadow (Image) -->
+                        <polygon points="150,280 230,280 280,330 200,330" fill="#0f172a" opacity="0.15" />
+                        <polygon points="150,280 230,280 280,330 200,330" fill="none" stroke="#0f172a" stroke-width="2" stroke-dasharray="4" />
+                        
+                        <!-- Math Label -->
+                        <circle cx="200" cy="330" r="5" fill="#e11d48" />
+                        <text x="210" y="340" fill="#e11d48" font-size="18" font-family="sans-serif" font-weight="bold">$P\mathbf{v}$</text>
+                        
+                        <circle cx="200" cy="210" r="5" fill="#e11d48" />
+                        <text x="210" y="205" fill="#e11d48" font-size="18" font-family="sans-serif" font-weight="bold">$\mathbf{v}$</text>
+
+                    </svg>
+
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
